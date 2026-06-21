@@ -54,8 +54,10 @@ export default function ComparisonPage() {
       if (!user) return;
       supabase.from("family_members").select("*").eq("user_id", user.id).single()
         .then(({ data }) => {
-          setCurrentUser(data);
-          setSelectedMember(data?.id ?? null);
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          setCurrentUser(data as any);
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          setSelectedMember((data as any)?.id ?? null);
         });
     });
   }, []);
